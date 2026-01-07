@@ -1,0 +1,106 @@
+/* ===== AI CHAT FLOATING ===== */
+#ai-chat-widget {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  font-family: Arial, sans-serif;
+}
+
+/* === CHAT ICON (DEFAULT STATE) === */
+#ai-chat-toggle {
+  width: 56px;
+  height: 56px;
+  background: #0d6efd;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  font-size: 24px;
+}
+
+/* === CHAT BOX === */
+#ai-chat-box {
+  width: 340px;
+  height: 460px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+  position: absolute;
+  bottom: 70px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Collapsed = hidden */
+#ai-chat-box.collapsed {
+  display: none;
+}
+
+/* Header */
+.ai-chat-header {
+  background: #0d6efd;
+  color: #fff;
+  padding: 12px;
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ai-chat-header button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Messages */
+#ai-chat-messages {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+.ai-message {
+  margin-bottom: 10px;
+  white-space: pre-wrap;
+}
+
+.ai-message.user {
+  text-align: right;
+  color: #0d6efd;
+}
+
+.ai-message.bot {
+  text-align: left;
+  color: #333;
+}
+
+/* Input */
+.ai-chat-input {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+.ai-chat-input textarea {
+  flex: 1;
+  resize: none;
+  border: none;
+  padding: 10px;
+  height: 80px;
+}
+
+.ai-chat-input button {
+  width: 80px;
+  border: none;
+  background: #0d6efd;
+  color: #fff;
+  cursor: pointer;
+}

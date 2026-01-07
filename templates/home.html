@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Duong Van Chien</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="{% static 'img/favicon.png' %}" rel="icon">
+  <link href="{% static 'img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/boxicons/css/boxicons.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+  <!-- BootStrap Link-->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+
+  <!-- Template Main CSS File -->
+  <link href="{% static 'css/style.css' %}" rel="stylesheet">
+  <link href="{% static 'css/ai-chat.css' %}" rel="stylesheet">
+  <script src="{% static 'js/chat.js' %}"></script>
+
+
+</head>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll('.progress .progress-bar').forEach(function(el) {
+    let valueNow = parseInt(el.getAttribute('aria-valuenow')) || 0;
+    let valueMax = parseInt(el.getAttribute('aria-valuemax')) || 1;
+    let percent = Math.round((valueNow / valueMax) * 100);
+    el.style.width = percent + '%';
+  });
+});
+</script>
+<!-- ===== AI Chatbot Widget ===== -->
+<!-- ===== AI Chat Floating Widget ===== -->
+<div id="ai-chat-widget">
+
+  <!-- Chat Icon -->
+  <div id="ai-chat-toggle">
+    <i class="bi bi-chat-dots"></i>
+  </div>
+
+  <!-- Chat Box -->
+  <div id="ai-chat-box" class="collapsed">
+    <div class="ai-chat-header">
+      <span>Geminion</span>
+      <button id="ai-chat-minimize">–</button>
+    </div>
+
+    <div id="ai-chat-messages"></div>
+
+    <div class="ai-chat-input">
+      <textarea id="ai-chat-question"
+        placeholder="Ask me about projects, architecture, decisions...of my master"></textarea>
+      <button id="ai-chat-send">Send</button>
+    </div>
+  </div>
+
+</div>
+
+<body>
+
+  <!-- ======= Mobile nav toggle button ======= -->
+  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
+
+  <!-- ======= Header ======= -->
+  <header id="header">
+    <div class="d-flex flex-column">
+
+      <div class="profile">
+        <img src="{% static 'img/profile-img.jpg' %}" alt="" class="img-fluid rounded-circle">
+        <h1 class="text-light"><a href="index.html">Duong Van Chien</a></h1>
+        <div class="social-links mt-3 text-center">
+          <a href="#" class="linkedin"><i class="bx bxl-linkedin"></i></a>
+          <a href="#" class="github"><i class="bx bxl-github"></i></a>
+        </div>
+
+
+      </div>
+
+      <nav id="navbar" class="nav-menu navbar">
+        <ul>
+          <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home"></i> <span>Home</span></a></li>
+          <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
+          <li><a href="#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
+          <li><a href="#skills" class="nav-link scrollto"><i class="bx bx-server"></i> <span>Skills</span></a></li>
+          <li><a href="#portfolio" class="nav-link scrollto"><i class="bx bx-server"></i> <span>Projects</span></a></li>
+          <li><a href="#contact" class="nav-link scrollto"><i class="bx bx-envelope"></i> <span>Contact</span></a></li>
+        </ul>
+      </nav><!-- .nav-menu -->
+    </div>
+  </header><!-- End Header -->
+
+  <!-- ======= Hero Section ======= -->
+  <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
+    <div class="hero-container" data-aos="fade-in">
+      <p><span class="typed"
+               data-typed-items="Welcome to my website!, I'm out for a moment., Feel free to leave a message., Meet Geminion — my assistant., He can walk you through my background., He’s very sharp, Lets try Geminion ^^"></span>
+    </div>
+
+  </section>
+  <!-- End Hero -->
+
+
+
+
+  <main id="main">
+
+    <!-- ======= About Section ======= -->
+    <section id="about" class="about">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>About</h2>
+          <p>I am a Senior Software and Data Engineer with over 10 years experiences in architecting,
+              developing, and deploying robust, scalable full-stack applications.
+              Possesses deep expertise across the entire software development lifecycle,
+              from concept and design to implementation, optimization, and maintenance.
+              Proven ability to lead technical projects, drive architectural decisions,
+              and deliver high-quality, maintainable code.
+              A versatile engineer proficient in both Java and Python ecosystems.
+          </p>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4" data-aos="fade-right">
+            <img src="{% static 'img/profile-img.jpg' %}" class="img-fluid" alt="">
+          </div>
+          <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
+            <h3>Technical Solution &amp; Full-Stack Developer &amp; Data Engineer.</h3>
+            <p class="fst-italic">
+            </p>
+            <div class="row">
+              <div class="col-lg-6">
+                <ul>
+                  <li><i class="bi bi-chevron-right"></i> <strong>linkedin</strong> <span> Dương Văn Chiến </span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>+84 962145390</span></li>
+
+                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong>
+                    <span>chiendv.sthn@gmail.com</span>
+
+                </ul>
+              </div>
+              <div class="col-lg-6">
+                <ul>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>Bachelor of Computer Science</span>
+                  </li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Ha Noi Viet Nam</span></li>
+                  </li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Opportunities</strong> <span>Available</span></li>
+                </ul>
+              </div>
+            </div>
+            <p>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section><!-- End About Section -->
+    <!-- ======= Skills Section ======= -->
+    <section id="skills" class="skills section-bg">
+      <div class="container">
+
+  <div class="section-title">
+    <h2>Skills</h2>
+    <p>
+      With over a decade of experience in software engineering, I have developed deep expertise across backend and frontend development, data engineering, and system architecture. I am proficient in Java and Python ecosystems, and have led the design and implementation of scalable platforms, data pipelines, and enterprise applications. My skillset spans full-stack development, cloud infrastructure, CI/CD automation, and performance optimization — enabling me to deliver robust, maintainable solutions aligned with business goals.
+    </p>
+  </div>
+
+  <div class="row skills-content">
+
+    <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+
+      <div class="progress">
+        <span class="skill">Java <i class="val">9 years</i></span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" role="progressbar" aria-valuenow="9" aria-valuemin="0" aria-valuemax="11"></div>
+        </div>
+      </div>
+
+      <div class="progress">
+        <span class="skill">Python <i class="val">7 years</i></span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" role="progressbar" aria-valuenow="7" aria-valuemin="0" aria-valuemax="11"></div>
+        </div>
+      </div>
+
+      <div class="progress">
+        <span class="skill">SQL & PLSQL <i class="val">11 years</i></span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" role="progressbar" aria-valuenow="11" aria-valuemin="0" aria-valuemax="11"></div>
+        </div>
+      </div>
+
+      <div class="progress">
+        <span class="skill">Git, GitHub, GitLab <i class="val">11 years</i></span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" role="progressbar" aria-valuenow="11" aria-valuemin="0" aria-valuemax="11"></div>
+        </div>
+      </div>
+
+      <div class="progress">
+        <span class="skill">Apache Airflow <i class="val">4 years</i></span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" role="progressbar" aria-valuenow="4" aria-valuemin="0" aria-valuemax="11"></div>
+        </div>
+      </div>
+
+      <div class="progress">
+        <span class="skill">Docker & CI/CD <i class="val">5 years</i></span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" role="progressbar" aria-valuenow="5" aria-valuemin="0" aria-valuemax="11"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="col-lg-6" data-aos="fade-up">
+
+      <div class="progress">
+        <span class="skill">React.js & JavaScript (jQuery) <i class="val">8 years</i></span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" role="progressbar" aria-valuenow="8" aria-valuemin="0" aria-valuemax="11"></div>
+        </div>
+      </div>
+
+      <div class="progress">
+        <span class="skill">HTML & CSS <i class="val">8 years</i></span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" role="progressbar" aria-valuenow="8" aria-valuemin="0" aria-valuemax="11"></div>
+        </div>
+      </div>
+
+      <div class="progress">
+        <span class="skill">Bootstrap <i class="val">5 years</i></span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" role="progressbar" aria-valuenow="5" aria-valuemin="0" aria-valuemax="11"></div>
+        </div>
+      </div>
+
+      <div class="progress">
+        <span class="skill">Apache Spark (PySpark) <i class="val">3 years</i></span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" role="progressbar" aria-valuenow="3" aria-valuemin="0" aria-valuemax="11"></div>
+        </div>
+      </div>
+
+      <div class="progress">
+        <span class="skill">AWS (S3, Glue, Athena) <i class="val">3 years</i></span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" role="progressbar" aria-valuenow="3" aria-valuemin="0" aria-valuemax="11"></div>
+        </div>
+      </div>
+
+      <div class="progress">
+        <span class="skill">Linux <i class="val">1 year</i></span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" role="progressbar" aria-valuenow="1" aria-valuemin="0" aria-valuemax="11"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+    </section><!-- End Skills Section -->
+
+    <!-- ======= Resume Section ======= -->
+        <section id="resume" class="resume">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Resume</h2>
+      <p>Accomplished Technical Leader and Senior Software Developer with over 10 years of experience in architecting, developing, and deploying robust, scalable full-stack applications and data platforms. Proven ability to lead technical teams, drive architectural vision, and mentor engineers to deliver high-quality, maintainable systems. Proficient in both Java and Python ecosystems, dedicated to bridging business objectives with innovative technical solutions.</p>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-6" data-aos="fade-up">
+        <h3 class="resume-title">Summary</h3>
+        <div class="resume-item pb-0">
+          <h4>Duong Van Chien</h4>
+          <p><em>Technical Leader and Senior Software Engineer with deep expertise in full-stack development, data engineering, and system architecture.</em></p>
+          <ul>
+            <li>Nam Tu Liem, Ha Noi, Viet Nam</li>
+            <li>(+84) 962145390</li>
+            <li>chiendv.sthn@gmail.com</li>
+          </ul>
+        </div>
+
+        <h3 class="resume-title">Education</h3>
+        <div class="resume-item">
+          <h4>Bachelor's Degree in Computer Science</h4>
+          <p><em>Ha Noi University of Industry</em></p>
+          <p>Sep 2010 - May 2014</p>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+        <h3 class="resume-title">Professional Experience</h3>
+
+        <div class="resume-item">
+          <h4>Technical Lead & Data Engineer</h4>
+          <h5>Aug 2022 - Present</h5>
+          <p><em>United Insurance Company of Viet Nam</em></p>
+          <ul>
+            <li>Led end-to-end development of UIC Report System and Digital Signature System.</li>
+            <li>Architected scalable data warehouse and reporting pipelines using Python, PySpark, Airflow, Oracle.</li>
+            <li>Implemented CI/CD pipelines with Docker and GitLab, enabling efficient deployment and maintenance.</li>
+            <li>Built secure digital signature workflows using Java Spring Boot and React.js.</li>
+          </ul>
+        </div>
+
+        <div class="resume-item">
+          <h4>Senior Software & Data Engineer</h4>
+          <h5>May 2016 - Jul 2022</h5>
+          <p><em>Fubon Life Insurance</em></p>
+          <ul>
+            <li>Developed agent portal and centralized data services using Django, Java, and Oracle.</li>
+            <li>Built interactive dashboards and self-service reporting tools for business teams.</li>
+            <li>Optimized SQL queries and backend services for performance and scalability.</li>
+          </ul>
+        </div>
+
+        <div class="resume-item">
+          <h4>Full-Stack Software Engineer</h4>
+          <h5>2014 - 2016</h5>
+          <p><em>Nittsu System Co., Ltd</em></p>
+          <ul>
+            <li>Designed and developed healthcare and CRM systems using Java EE, JPA, KnockoutJS.</li>
+            <li>Applied Domain-Driven Design and UML modeling for backend architecture.</li>
+            <li>Performed unit testing and integration validation using JUnit and JMockit.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center">
+      <a class="btn btn-primary download-button col text-center" href="{% static 'resume/DuongVanChien_CV.pdf' %}" download="DuongVanChien_CV.pdf">
+        <i class="fas fa-download"></i> Download Resume
+      </a>
+    </div>
+    <div class="text-center my-3">
+      <a class="btn btn-primary download-button col text-center" href="#contact">
+        <i class="fas fa-envelope"></i> Contact Me
+      </a>
+    </div>
+
+  </div>
+</section><!-- End Resume Section -->
+
+      <!-- End Resume Section -->
+
+
+
+    <div class="cover-letter container mt-5">
+      <!-- Cover letter content goes here -->
+      <div class="cover-letter container mt-5">
+        <div class="row">
+        <div class="col-md-12">
+          <h1>Cover Letter</h1>
+          <p>
+            I am a Senior Software Engineer and Technical Lead with over 10 years of experience in full-stack development, system architecture, and data engineering. Throughout my career, I have led cross-functional teams and delivered scalable, high-performance solutions across diverse domains including insurance, healthcare, and CRM.
+          </p>
+          <p>
+            My expertise spans backend technologies such as Java (Spring Boot, Hibernate) and Python (Django, Celery), frontend frameworks like React.js and JavaScript, and data platforms including PySpark, Airflow, and Oracle. I have architected and deployed enterprise-grade applications, built robust data pipelines, and implemented CI/CD workflows using Docker and GitLab.
+          </p>
+          <p>
+            As a Technical Lead, I focus on aligning technical execution with business goals, mentoring engineers, and fostering a culture of code quality and collaboration. As a Full-Stack Developer, I build intuitive user interfaces and secure APIs. As a Data Engineer, I design reliable data infrastructure that empowers teams with actionable insights.
+          </p>
+          <p>
+            I am passionate about solving complex problems, driving innovation, and continuously improving systems and processes. This portfolio showcases my skills, experience, and selected projects — and I welcome opportunities to contribute to impactful teams and forward-thinking organizations.
+          </p>
+
+          <h2>Skills</h2>
+          <ul>
+            <li>10+ years in software engineering, technical leadership, and system architecture</li>
+            <li>Proficient in Java, Python, Django, Spring Boot, React.js, SQL, and data engineering tools</li>
+            <li>Experienced in CI/CD, cloud deployment (AWS, Docker), and Agile methodologies</li>
+            <li>Strong communication, problem-solving, and cross-functional collaboration skills</li>
+          </ul>
+
+          <h2>Highlighted Projects</h2>
+          <ul>
+            <li>
+              <strong>UIC Report System:</strong> Designed and implemented a scalable reporting platform using PySpark, Airflow, and Oracle, supporting analytics for Finance, Sales, and Actuarial teams.
+            </li>
+            <li>
+              <strong>Digital Signature System:</strong> Built a secure full-stack application for document workflow automation using Java Spring Boot and React.js.
+            </li>
+            <li>
+              <strong>Agent Portal & Data Services:</strong> Developed self-service dashboards and centralized data APIs for insurance operations using Django, Java, and Oracle.
+            </li>
+          </ul>
+        </div>
+
+
+
+
+          <!-- ======= Portfolio Section ======= -->
+          <section id="portfolio" class="portfolio section-bg">
+            <div class="container">
+
+              <div class="section-title">
+                <h2>Projects</h2>
+              </div>
+
+              <div class="row" data-aos="fade-up">
+                <div class="col-lg-12 d-flex justify-content-center">
+                  <ul id="portfolio-flters" class="d-flex justify-content-center">
+                      <li data-filter="*" class="filter-active">All</li>
+                      <li data-filter=".filter-technical-leader">Technical Leader</li>
+                      <li data-filter=".filter-fullstack-developer">Full-Stack Developer</li>
+                      <li data-filter=".filter-data-engineer">Data Engineer</li>
+                  </ul>
+                </div>
+              </div>
+
+              {% comment START PROJECT BLOCK%}               {% endcomment %}
+            <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="100">
+
+            <!-- UIC Report System -->
+              <div class="col-lg-4 col-md-6 portfolio-item filter-all filter-technical-leader filter-data-engineer">
+              <div class="portfolio-wrap p-3 border rounded bg-light">
+                <h4>UIC Report System</h4>
+                <p><strong>Role:</strong> Technical Lead & Data Engineer</p>
+                <p><strong>Tech:</strong> Python, PySpark, Airflow, Oracle, Docker, AWS</p>
+                <p>Designed and implemented a scalable reporting platform for Finance, Sales, and Actuarial teams. Built data pipelines and dashboards serving 80+ users with high performance and reliability.</p>
+
+                <a href="javascript:void(0);"
+                   class="view-project-ai"
+                   data-project="UIC Report System"
+                   style="position: relative; z-index: 9; color: #0563af; cursor: pointer; display: inline-block;">
+                   <i class="bx bx-link"></i> View Project
+                </a>
+              </div>
+            </div>
+
+              <!-- Digital Signature System -->
+              <div class="col-lg-4 col-md-6 portfolio-item filter-all filter-technical-leader filter-fullstack-developer">
+                <div class="portfolio-wrap p-3 border rounded bg-light">
+                  <h4>Digital Signature System</h4>
+                  <p><strong>Role:</strong> Technical Lead & Full-Stack Developer</p>
+                  <p><strong>Tech:</strong> Java Spring Boot, React.js, Docker, MySQL</p>
+                  <p>Architected and developed a secure document workflow platform with digital signing capabilities, user management, and audit trails. Delivered full-stack solution with CI/CD automation.</p>
+                    <a href="javascript:void(0)" class="view-project-ai" data-project="UIC Digital Signature" title="View Project"
+                    style="position: relative; z-index: 9; color: #0563af; cursor: pointer; display: inline-block;">
+                        <i class="bx bx-link"></i> View Project
+                  </a>
+                </div>
+              </div>
+
+              <!-- Agent Portal & Analytics -->
+              <div class="col-lg-4 col-md-6 portfolio-item filter-all filter-fullstack-developer">
+                <div class="portfolio-wrap p-3 border rounded bg-light">
+                  <h4>Agent Portal & Analytics</h4>
+                  <p><strong>Role:</strong> Senior Full-Stack Developer</p>
+                  <p><strong>Tech:</strong> Django, React.js, Celery, Oracle</p>
+                  <p>Built a self-service portal for insurance agents with interactive dashboards, dynamic filtering, and export features. Integrated backend pipelines for real-time data updates.</p>
+                    <a href="javascript:void(0)" class="view-project-ai" data-project="Agent Portal" title="View Project"
+                    style="position: relative; z-index: 9; color: #0563af; cursor: pointer; display: inline-block;">
+                        <i class="bx bx-link"></i> View Project
+                  </a>
+                </div>
+              </div>
+
+              <!-- Core Life Insurance System -->
+              <div class="col-lg-4 col-md-6 portfolio-item filter-all filter-fullstack-developer">
+                <div class="portfolio-wrap p-3 border rounded bg-light">
+                  <h4>Core Life Insurance System</h4>
+                  <p><strong>Role:</strong> Senior Full-Stack Developer</p>
+                  <p><strong>Tech:</strong> Java, Spring MVC, Hibernate, Oracle, JSP</p>
+                  <p>Maintained and enhanced the core policy administration system used by internal teams. Delivered new features, optimized performance, and ensured system stability.</p>
+                  <a href="javascript:void(0)" class="view-project-ai" data-project="Core Life Insurance System" title="View Project"
+                     style="position: relative; z-index: 9; color: #0563af; cursor: pointer; display: inline-block;">
+                        <i class="bx bx-link"></i> View Project
+                  </a>
+                </div>
+              </div>
+
+              <!-- Healthcare Management System -->
+              <div class="col-lg-4 col-md-6 portfolio-item filter-all filter-fullstack-developer">
+                <div class="portfolio-wrap p-3 border rounded bg-light">
+                  <h4>Healthcare Management System</h4>
+                  <p><strong>Role:</strong> Full-Stack Developer</p>
+                  <p><strong>Tech:</strong> Java EE, JPA, KnockoutJS, UML</p>
+                  <p>Developed backend and frontend modules for patient management and clinical workflows. Applied Domain-Driven Design and UML modeling for system clarity and maintainability.</p>
+                  <a href="/project/healthcare-system" title="View Project"><i class="bx bx-link"></i> View Project</a>
+                </div>
+              </div>
+
+              <!-- Central Data Gateway -->
+              <div class="col-lg-4 col-md-6 portfolio-item filter-all filter-data-engineer">
+                <div class="portfolio-wrap p-3 border rounded bg-light">
+                  <h4>Central Data Gateway</h4>
+                  <p><strong>Role:</strong> Backend Engineer</p>
+                  <p><strong>Tech:</strong> Java, RESTful APIs, Oracle</p>
+                  <p>Developed a centralized data service to unify access across Agent Portal, Customer Portal, and Communication System. Ensured secure and standardized data delivery.</p>
+                  <a href="/project/data-gateway" title="View Project"><i class="bx bx-link"></i> View Project</a>
+                </div>
+              </div>
+
+            </div>
+
+
+
+            </div>
+          </section><!-- End Portfolio Section -->
+
+
+          <!-- ======= Contact Section ======= -->
+          <section id="contact" class="contact">
+            <div class="container">
+
+              <div class="section-title">
+                <h2>Contact</h2>
+                <p>Thank you for visiting and spending your valuable time with us. I hope you found what you were looking for.
+
+                  I am always open to work on challenging operations and put my skills to use. If you are in need of someone with my skills and experience, please don't hesitate to contact me. I am confident that I can contribute value to your team and help achieve your business goals.
+                  
+                  Thank you again for visiting . I am  look forward to hearing from you soon.</p>
+              </div>
+
+              <div class="row" data-aos="fade-in">
+
+                <div class="col-lg-5 d-flex align-items-stretch">
+                  <div class="info">
+                    <div class="address">
+                      <i class="bi bi-geo-alt"></i>
+                      <h4>Location:</h4>
+                      <p>Smart City - Nam Tu Liem - Ha Noi - Viet Nam</p>
+                    </div>
+
+                    <div class="email">
+                      <i class="bi bi-envelope"></i>
+                      <h4>Email:</h4>
+                      <p>chiendv.sthn@gmail.com</p>
+                    </div>
+
+                    <div class="phone">
+                      <i class="bi bi-phone"></i>
+                      <h4>Call:</h4>
+                      <p>+84 962145390</p>
+                    </div>
+
+                    <div class="skype">
+                      <i class="bi bi-skype"></i>
+                      <h4>Skype:</h4>
+                      <p>+84 962145390</p>
+                    </div>
+
+                    <div class="linkedin">
+                      <i class="bi bi-linkedin"></i>
+                      <h4>linkedin:</h4>
+                      <a href="https://www.linkedin.com/in/d%C6%B0%C6%A1ng-v%C4%83n-chi%E1%BA%BFn-a55914120/" target="_blank">Dương Văn Chiến</a>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="col-lg-7 mt-5 mt-lg-0 d-flex align-items-stretch">
+  <form action="/#contact" method="post" class="php-email-form w-100">
+    {% csrf_token %}
+    <h2 class="mb-4">Leave a Message</h2>
+    <div class="row">
+      <div class="form-group col-md-6">
+        <label for="name">Your Name</label>
+        <input type="text" name="name" class="form-control" id="name" placeholder="Your full name" required>
+      </div>
+      <div class="form-group col-md-6">
+        <label for="email">Your Email</label>
+        <input type="email" class="form-control" name="email" id="email" placeholder="Your email address" required>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="subject">Subject</label>
+      <input type="text" class="form-control" name="subject" id="subject" placeholder="Message subject" required>
+    </div>
+    <div class="form-group">
+      <label for="message">Message</label>
+      <textarea class="form-control" name="message" id="message" rows="6" placeholder="Write your message here..." required></textarea>
+    </div>
+    <div class="my-3">
+      <div class="loading">Loading...</div>
+      {% comment %} <div class="error-message"></div> {% endcomment %}
+      <div class="sent-message">Your message has been sent. Thank you!</div>
+    </div>
+    <div class="text-center">
+      <button type="submit" class="btn btn-primary">Send Message</button>
+    </div>
+  </form>
+</div>
+
+
+              </div>
+
+            </div>
+          </section><!-- End Contact Section -->
+
+  </main>
+
+{#  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i#}
+{#      class="bi bi-arrow-up-short"></i></a>#}
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'vendor/purecounter/purecounter_vanilla.js' %}"></script>
+  <script src="{% static 'vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+  <script src="{% static 'vendor/swiper/swiper-bundle.min.js' %}"></script>
+  <script src="{% static 'vendor/typed.js/typed.min.js' %}"></script>
+{#  <script src="/static/vendor/waypoints/noframework.waypoints.js"></script>#}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/noframework.waypoints.min.js"></script>
+  <script src="{% static 'vendor/php-email-form/validate.js' %}"></script>
+
+
+  <!-- Template Main JS File -->
+{#  <script src="{% static 'tatic/js/main.js' %}"></script>#}
+  {% comment %}
+  Thông thường file main.js sẽ nằm trong thư mục static/js/. Khi dùng thẻ {% static %},
+  Django tự động hiểu là nó sẽ tìm từ trong thư mục static, nên cách khai báo đúng như dưới đây
+  {% endcomment %}
+  <script src="{% static 'js/main.js' %}"></script>
+
+  <!--Boot Strap link-->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"
+    integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"
+    integrity="sha384-mQ93GR66B00ZXjt0YO5KlohRA5SY2XofN4zfuZxLkoj1gXtW8ANNCe9d5Y3eG5eD"
+    crossorigin="anonymous"></script>
+
+</body>
+
+</html>

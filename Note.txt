@@ -1,0 +1,11 @@
+07/01/2026:
+1. Portfolio site
+- Đã làm : Hoàn thiện phần lớn chức năng của portfolio
+- Chưa làm : Download CV
+- Public ra internet
+- Làm đẹp thêm cho portfolio
+2. AI Geminion
+- Đã làm : Chạy thành công với project UIC Report, hiện tại đang dùng openroute ai, trả lời các câu hỏi liên quan đúng kiểu story
+- Chưa làm : Tiếp tục test thêm các câu ho phỏng vấn sâu hơn để xem khả năng trả lời của Geminion
+             Làm tiếp cho các project khác
+             Đi tiếp về các framework khác làm AI của python để xem có thể khai thác được gì thêm 
